@@ -3,6 +3,9 @@
 #include <stdbool.h>
 #include <limine.h>
 
+void putchar(uint16_t c, int cx, int cy, uint32_t fg, uint32_t bg);   
+
+
 __attribute__((used, section(".limine_requests")))
 static volatile uint64_t limine_base_revision[] = LIMINE_BASE_REVISION(6) ;//This is basiclly just base revision, nothing else, specification
 
@@ -105,24 +108,30 @@ static void fb_pattern(struct limine_framebuffer *fb) {
   }
 } // Just creates a functoin for pattern, seems like a no red only greenand blue pattern, 
 
+uint32_t *fb;
+uint32_t fb_pitch;
+uint32_t fb_width;
+uint32_t fb_height;
+uint32_t scanline; 
+
 void kmain(void) { // The kernel entrypoint function 
   if (LIMINE_BASE_REVISION_SUPPORTED(limine_base_revision) == false) {
     hcf();
   } // Mandatory check for ensuring to check if the bootloader is understand our base reivsion
 
+  
   if(framebuffer_request.response == NULL || framebuffer_request.response->framebuffer_count < 1) {
     hcf();
   } // Basically its a try check, 
 
-  for(uint64_t i =0; i < framebuffer_request.response->framebuffer_count;i++) {
-    struct limine_framebuffer *framebuffer = framebuffer_request.response->framebuffers[i];
+  struct limine_framebuffer *framebuffer = framebuffer_request.response->framebuffers[0];
 
-    if(framebuffer->memory_model != LIMINE_FRAMEBUFFER_RGB || framebuffer->bpp != 32) {
-      hcf();
-    } // Check for the size of RGB pixel this can only handle 32bit
+    fb = framebuffer->address;
+    scanline = framebuffer->pitch / 4;
+    fb_width = framebuffer->width;
+    fb_height = framebuffer->height;
 
-    fb_pattern(framebuffer);
-  }
+   putchar(0x0041, 0, 0, 0xFFFFFFFF, 0xFF000000);
 
   hcf(); // EOF 
 

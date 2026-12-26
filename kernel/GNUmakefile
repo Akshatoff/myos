@@ -104,6 +104,9 @@ ifeq ($(LD_HAS_NO_PIE),1)
         -no-pie
 endif
 
+override EXTERNAL_OBJS := src/font.o
+
+
 # Use "find" to glob all *.c, *.S, and *.asm files in the tree and obtain the
 # object and header dependency file names.
 override SRCFILES := $(shell find -L src -type f 2>/dev/null | LC_ALL=C sort)
@@ -121,9 +124,9 @@ all: bin/$(OUTPUT)
 -include $(HEADER_DEPS)
 
 # Link rules for the final executable.
-bin/$(OUTPUT): GNUmakefile linker.lds $(OBJ)
+bin/$(OUTPUT): GNUmakefile linker.lds $(OBJ) $(EXTERNAL_OBJS)
 	mkdir -p "$(dir $@)"
-	$(LD) $(LDFLAGS) $(OBJ) -o $@
+	$(LD) $(LDFLAGS) $(OBJ) $(EXTERNAL_OBJS) -o $@
 
 # Compilation rules for *.c files.
 obj/%.c.o: %.c GNUmakefile
