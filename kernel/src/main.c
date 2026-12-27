@@ -4,7 +4,7 @@
 #include <limine.h>
 
 void putchar(uint16_t c, int cx, int cy, uint32_t fg, uint32_t bg);   
-
+void term_putchar(uint16_t c1);
 
 __attribute__((used, section(".limine_requests")))
 static volatile uint64_t limine_base_revision[] = LIMINE_BASE_REVISION(6) ;//This is basiclly just base revision, nothing else, specification
@@ -131,7 +131,14 @@ void kmain(void) { // The kernel entrypoint function
     fb_width = framebuffer->width;
     fb_height = framebuffer->height;
 
-   putchar(0x0041, 0, 0, 0xFFFFFFFF, 0xFF000000);
+   term_putchar(0x0054);
+   term_putchar(0x0045);
+term_putchar(0x0052);
+term_putchar(0x004D);
+term_putchar(0x0049);
+term_putchar(0x004E);
+term_putchar(0x0041);
+term_putchar(0x004C);
 
   hcf(); // EOF 
 

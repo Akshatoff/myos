@@ -3,8 +3,6 @@
 #include <limine.h>
 #include "console.h"
 
-
-
 extern uint32_t *fb;
 extern uint32_t fb_pitch;   
 

@@ -212,3 +212,23 @@ Each should print a version string with no errors.
 
 - **Milestone 8 — User Space**
   System calls, user programs, a basic shell, program loading.
+
+
+
+
+
+
+- ** Developer notes - Just me thinking and doing random stuff, really nothing useful here to read ** 
+
+Starting logo can be like the name which can be a acronym, Highy Advanced And Powerful Techincally Elaborate Terminal
+
+HAPTET
+
+For logo we can have HAPTET visible but now how do we do that
+
+
+
+
+
+
+
