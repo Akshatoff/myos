@@ -3,6 +3,8 @@
 #include "terminal.h"
 #include "console.h"
 
+
+
 void memmove(void *dest, const void *src, size_t n);
 void putchar(uint16_t c, int cx, int cy, uint32_t fg, uint32_t bg);
 void full_rect(int x, int y, int w, int h, uint32_t color);
@@ -23,6 +25,14 @@ void init(void) {
   rows = fb_height / font-> height;
   kernel.cols = columns;
   kernel.rows = rows;
+}
+
+size_t strlen(const char *s) {
+  size_t i = 0;
+  while(s[i] != '\0') {
+    i++;
+  }
+  return i;
 }
 
 void term_putchar(uint16_t c1) {
@@ -51,4 +61,10 @@ void term_putchar(uint16_t c1) {
   
 }
 
+
+void term_puts(const char *s) {
+  for(int i = 0;i < strlen(s);i++) {
+    term_putchar(s[i]);
+  }
+}
 
